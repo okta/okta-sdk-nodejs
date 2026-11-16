@@ -1,10 +1,10 @@
-const faker = require('@faker-js/faker');
+const { faker } = require('@faker-js/faker');
 
 module.exports = (type) => {
   switch (type) {
     case 'ANOMALOUS_DEVICE':
       return {
-        name: `node-sdk: ${faker.random.word().substring(0, 49)}`,
+        name: `node-sdk: ${faker.lorem.word().substring(0, 49)}`,
         type: 'ANOMALOUS_DEVICE',
         status: 'INACTIVE',
         settings: {
@@ -14,7 +14,7 @@ module.exports = (type) => {
       };
     case 'ANOMALOUS_IP':
       return {
-        name: `node-sdk: ${faker.random.word().substring(0, 49)}`,
+        name: `node-sdk: ${faker.lorem.word().substring(0, 49)}`,
         type: 'ANOMALOUS_IP',
         status: 'INACTIVE',
         settings: {
@@ -24,7 +24,7 @@ module.exports = (type) => {
       };
     case 'ANOMALOUS_LOCATION':
       return {
-        name: `node-sdk: ${faker.random.word().substring(0, 49)}`,
+        name: `node-sdk: ${faker.lorem.word().substring(0, 49)}`,
         type: 'ANOMALOUS_LOCATION',
         status: 'INACTIVE',
         settings: {
@@ -36,7 +36,7 @@ module.exports = (type) => {
       };
     case 'VELOCITY':
       return {
-        name: `node-sdk: ${faker.random.word().substring(0, 49)}`,
+        name: `node-sdk: ${faker.lorem.word().substring(0, 49)}`,
         type: 'VELOCITY',
         status: 'INACTIVE',
         settings: {

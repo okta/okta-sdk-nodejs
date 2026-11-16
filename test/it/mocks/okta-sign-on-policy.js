@@ -1,9 +1,9 @@
-const faker = require('@faker-js/faker');
+const { faker } = require('@faker-js/faker');
 
 module.exports = () => ({
   type: 'OKTA_SIGN_ON',
-  name: `node-sdk: ${faker.random.word().substring(0, 49)}`,
-  description: faker.random.word(),
+  name: `node-sdk: ${faker.lorem.word().substring(0, 49)}`,
+  description: faker.lorem.word(),
   conditions: {
     people: {
       groups: {

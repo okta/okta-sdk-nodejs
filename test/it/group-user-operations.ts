@@ -1,4 +1,4 @@
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 import { expect } from 'chai';
 import utils = require('../utils');
@@ -30,7 +30,7 @@ describe('Group-Member API Tests', () => {
 
     const newGroup = {
       profile: {
-        name: `node-sdk: GroupMember ${faker.random.word()}`.substring(0, 49)
+        name: `node-sdk: GroupMember ${faker.lorem.word()}`.substring(0, 49)
       }
     };
 

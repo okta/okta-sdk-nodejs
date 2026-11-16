@@ -1,8 +1,8 @@
-const faker = require('@faker-js/faker');
+const { faker } = require('@faker-js/faker');
 
 module.exports = () => ({
   type: 'SIGN_ON',
-  name: `node-sdk: ${faker.random.word().substring(0, 49)}`,
+  name: `node-sdk: ${faker.lorem.word().substring(0, 49)}`,
   conditions: {
     network: {
       connection: 'ANYWHERE'

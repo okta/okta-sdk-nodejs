@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 import utils = require('../utils');
 import { Client, DefaultRequestExecutor, Application, Group } from '@okta/okta-sdk-nodejs';
@@ -24,7 +24,7 @@ describe('Application.getApplicationGroupAssignment()', () => {
 
     const group = {
       profile: {
-        name: `node-sdk: Application get Group ${faker.random.word()}`.substring(0, 49)
+        name: `node-sdk: Application get Group ${faker.lorem.word()}`.substring(0, 49)
       }
     };
 

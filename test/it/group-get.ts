@@ -1,4 +1,4 @@
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 import utils = require('../utils');
 import * as okta from '@okta/okta-sdk-nodejs';
@@ -23,7 +23,7 @@ describe('Group API tests', () => {
     // 1. Create a new group
     const newGroup = {
       profile: {
-        name: `node-sdk: Get test Group ${faker.random.word()}`.substring(0, 49)
+        name: `node-sdk: Get test Group ${faker.lorem.word()}`.substring(0, 49)
       }
     };
 

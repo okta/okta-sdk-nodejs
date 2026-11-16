@@ -6,7 +6,7 @@ import {
   IPNetworkZone,
   Client
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 let orgUrl = process.env.OKTA_CLIENT_ORGURL;
 if (process.env.OKTA_USE_MOCK) {
@@ -129,7 +129,7 @@ describe('List Network Zones', () => {
         const networkZone = await client.networkZoneApi.createNetworkZone({
           zone: {
             ...(prefix === 'NZ_POLICY' ? buildNetworkZone() : buildBlockedNetworkZone()),
-            name: `node-sdk: ${prefix} ${i} ${faker.random.word()}`.substring(0, 49),
+            name: `node-sdk: ${prefix} ${i} ${faker.lorem.word()}`.substring(0, 49),
             usage: prefix === 'NZ_POLICY' ? 'POLICY' : 'BLOCKLIST'
           }
         });

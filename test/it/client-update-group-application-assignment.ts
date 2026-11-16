@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 import {
   ApplicationGroupAssignment,
@@ -28,7 +28,7 @@ describe('client.createApplicationGroupAssignment()', () => {
 
     const group = {
       profile: {
-        name: `node-sdk: Application create assignment group ${faker.random.word()}`.substring(0, 49)
+        name: `node-sdk: Application create assignment group ${faker.lorem.word()}`.substring(0, 49)
       }
     };
 

@@ -14,7 +14,7 @@ import {
   ResourceSet,
   CustomRole,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import utils = require('../utils');
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -45,7 +45,7 @@ describe('Role Assignment Client Api', () => {
   before(async () => {
     oidcApplication = await createOidcApp();
 
-    const customRoleLabel = `node-sdk: Custom role - ${faker.random.word()}`.substring(0, 49);
+    const customRoleLabel = `node-sdk: Custom role - ${faker.lorem.word()}`.substring(0, 49);
     const customRoleInstance: CreateIamRoleRequest = {
       label: customRoleLabel,
       description: customRoleLabel,
@@ -58,7 +58,7 @@ describe('Role Assignment Client Api', () => {
       instance: customRoleInstance,
     });
 
-    const label = `node-sdk: Resource set - ${faker.random.word()}`.substring(0, 49);
+    const label = `node-sdk: Resource set - ${faker.lorem.word()}`.substring(0, 49);
     const instance: CreateResourceSetRequest = {
       label,
       description: label,

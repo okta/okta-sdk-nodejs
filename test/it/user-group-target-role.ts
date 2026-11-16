@@ -1,4 +1,4 @@
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 import { expect } from 'chai';
 import utils = require('../utils');
@@ -36,7 +36,7 @@ describe('User Role API Tests', () => {
 
     const newGroup: Group = {
       profile: {
-        name: `node-sdk: Group Target Test Group ${faker.random.word()}`.substring(0, 49)
+        name: `node-sdk: Group Target Test Group ${faker.lorem.word()}`.substring(0, 49)
       }
     };
 
@@ -69,7 +69,7 @@ describe('User Role API Tests', () => {
     // To get around this, create a new group and add this group target to user admin role
     const group = {
       profile: {
-        name: `node-sdk: Group-Target User Admin Test Group ${faker.random.word()}`.substring(0, 49)
+        name: `node-sdk: Group-Target User Admin Test Group ${faker.lorem.word()}`.substring(0, 49)
       }
     };
 

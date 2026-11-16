@@ -17,7 +17,7 @@ const Rasha = require('rasha');
 const nJwt = require('njwt');
 import * as forge from 'node-forge';
 const expect = require('chai').expect;
-const faker = require('@faker-js/faker');
+const { faker } = require('@faker-js/faker');
 const path = require('path');
 const { readFileSync } = require('fs');
 
@@ -278,7 +278,7 @@ function getMockProfile(testName: string) {
 function getOIDCApplication(): OpenIdConnectApplication {
   return  {
     name: 'oidc_client',
-    label: `node-sdk: Sample Client - ${faker.random.word()}`.substring(0, 49),
+    label: `node-sdk: Sample Client - ${faker.lorem.word()}`.substring(0, 49),
     signOnMode: 'OPENID_CONNECT',
     credentials: {
       oauthClient: {
@@ -312,7 +312,7 @@ function getOIDCApplication(): OpenIdConnectApplication {
 function getServiceApplication(): OpenIdConnectApplication {
   return  {
     name: 'oidc_client',
-    label: `node-sdk: Sample Client - ${faker.random.word()}`.substring(0, 49),
+    label: `node-sdk: Sample Client - ${faker.lorem.word()}`.substring(0, 49),
     signOnMode: 'OPENID_CONNECT',
     credentials: {
       oauthClient: {
@@ -347,7 +347,7 @@ function getServiceApplication(): OpenIdConnectApplication {
 function getBookmarkApplication(): BookmarkApplication {
   return {
     name: 'bookmark',
-    label: `node-sdk: Bookmark ${faker.random.words()}`.substring(0, 99),
+    label: `node-sdk: Bookmark ${faker.lorem.words()}`.substring(0, 99),
     signOnMode: 'BOOKMARK',
     settings: {
       app: {
@@ -375,7 +375,7 @@ function getOrg2OrgApplicationOptions(): Org2OrgApplication {
 
 function getSamlApplication(): SamlApplication {
   return {
-    label: `node-sdk: Example Custom SAML 2.0 App - ${faker.random.word()}`,
+    label: `node-sdk: Example Custom SAML 2.0 App - ${faker.lorem.word()}`,
     visibility: {
       autoSubmitToolbar: false,
       hide: {

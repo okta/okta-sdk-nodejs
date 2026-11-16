@@ -4,7 +4,7 @@ import {
   DefaultRequestExecutor,
   CAPTCHAInstance,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
 const client = new Client({
@@ -65,7 +65,7 @@ describe('CAPTCHA API', () => {
   it('Create instance', async () => {
     captchaInstance = await client.captchaApi.createCaptchaInstance({
       instance: {
-        name: `node-sdk: Fake captcha ${faker.random.word()}`.substring(0, 49),
+        name: `node-sdk: Fake captcha ${faker.lorem.word()}`.substring(0, 49),
         siteKey: 'fake',
         secretKey: 'fake',
         type: 'HCAPTCHA'

@@ -5,7 +5,7 @@ import {
   EmailDomainResponse,
   EmailDomainResponseWithEmbedded,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import { expect } from 'chai';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -56,8 +56,8 @@ describe('EmailDomainApi', () => {
   });
 
   it('Create', async () => {
-    const displayName = `node-sdk: EmailDomain ${faker.random.word()}`.substring(0, 49);
-    const userName = `nodesdk_user_${faker.random.word()}`;
+    const displayName = `node-sdk: EmailDomain ${faker.lorem.word()}`.substring(0, 49);
+    const userName = `nodesdk_user_${faker.lorem.word()}`;
     emailDomain = await client.emailDomainApi.createEmailDomain({
       emailDomain: {
         brandId: customDomain.brandId,
@@ -79,8 +79,8 @@ describe('EmailDomainApi', () => {
   });
 
   it('Update', async () => {
-    const displayName = `node-sdk: EmailDomain ${faker.random.word()}`.substring(0, 49);
-    const userName = `nodesdk_user_${faker.random.word()}`;
+    const displayName = `node-sdk: EmailDomain ${faker.lorem.word()}`.substring(0, 49);
+    const userName = `nodesdk_user_${faker.lorem.word()}`;
     emailDomain = await client.emailDomainApi.replaceEmailDomain({
       emailDomainId: emailDomain.id,
       updateEmailDomain: {

@@ -13,7 +13,7 @@ import {
   ResourceSetBindingCreateRequest,
   CreateIamRoleRequest,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
 const issuer = orgUrl.replace(/\/$/, '');
@@ -45,7 +45,7 @@ describe('Resource Sets API', () => {
 
   it('Create / update / remove a resource set', async () => {
     // create
-    const label = `node-sdk: Resource set - ${faker.random.word()}`.substring(0, 49);
+    const label = `node-sdk: Resource set - ${faker.lorem.word()}`.substring(0, 49);
     const instance: CreateResourceSetRequest = {
       label,
       description: label,
@@ -84,7 +84,7 @@ describe('Resource Sets API', () => {
       orgSettings = await client.orgSettingApi.getOrgSettings();
 
       // create resource set
-      const label = `node-sdk: Resource set - ${faker.random.word()}`.substring(0, 49);
+      const label = `node-sdk: Resource set - ${faker.lorem.word()}`.substring(0, 49);
       const instance: CreateResourceSetRequest = {
         label,
         description: label,
@@ -170,7 +170,7 @@ describe('Resource Sets API', () => {
 
     before(async () => {
       // create resource set
-      const resourceSetLabel = `node-sdk: Resource set - ${faker.random.word()}`.substring(0, 49);
+      const resourceSetLabel = `node-sdk: Resource set - ${faker.lorem.word()}`.substring(0, 49);
       const resourceSetInstance: CreateResourceSetRequest = {
         label: resourceSetLabel,
         description: resourceSetLabel,
@@ -183,7 +183,7 @@ describe('Resource Sets API', () => {
       // create group
       const createGroupRequest = () => ({
         profile: {
-          name: `node-sdk: Resource Set Binding ${faker.random.word()}`.substring(0, 49)
+          name: `node-sdk: Resource Set Binding ${faker.lorem.word()}`.substring(0, 49)
         }
       });
       groups = [
@@ -192,7 +192,7 @@ describe('Resource Sets API', () => {
       ];
 
       // create custom role
-      const customRoleLabel = `node-sdk: Custom role - ${faker.random.word()}`.substring(0, 49);
+      const customRoleLabel = `node-sdk: Custom role - ${faker.lorem.word()}`.substring(0, 49);
       const customRoleInstance: CreateIamRoleRequest = {
         label: customRoleLabel,
         description: customRoleLabel,

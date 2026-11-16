@@ -3,7 +3,7 @@ import {
   DefaultRequestExecutor,
   EmailServerResponse,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import { expect } from 'chai';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -26,8 +26,8 @@ describe('EmailServerApi', () => {
   let emailServer: EmailServerResponse;
 
   it('Create', async () => {
-    const alias = `node-sdk: ${faker.random.word()}`;
-    const username: string = faker.internet.userName();
+    const alias = `node-sdk: ${faker.lorem.word()}`;
+    const username: string = faker.internet.username();
     emailServer = await client.emailServerApi.createEmailServer({
       emailServerPost: {
         host: EMAIL_SERVER_HOST,
@@ -54,7 +54,7 @@ describe('EmailServerApi', () => {
 
   xit('Test', async () => {
     const from = 'test@oktapreview.com';
-    const to = faker.internet.email(faker.random.word(), faker.random.word(), EMAIL_SERVER_HOST);
+    const to = faker.internet.email({ firstName: faker.lorem.word(), lastName: faker.lorem.word(), provider: EMAIL_SERVER_HOST });
     await client.emailServerApi.testEmailServer({
       emailServerId: emailServer.id,
       emailTestAddresses: {

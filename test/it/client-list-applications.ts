@@ -1,6 +1,6 @@
 import { expect } from 'chai';
 import { spy } from 'sinon';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import {
   Application,
   BasicAuthApplication,
@@ -26,7 +26,7 @@ const client = new Client({
 const createBookmarkApp = async () => {
   const app: BookmarkApplication = {
     name: 'bookmark',
-    label: `node-sdk: Filter Bookmark App ${faker.random.word()}`.substring(0, 49),
+    label: `node-sdk: Filter Bookmark App ${faker.lorem.word()}`.substring(0, 49),
     signOnMode: 'BOOKMARK',
     settings: {
       app: {
@@ -42,7 +42,7 @@ const createBookmarkApp = async () => {
 const createBasicAuthApp = async () => {
   const app: BasicAuthApplication = {
     name: 'template_basic_auth',
-    label: `node-sdk: Filter Sample Basic Auth App ${faker.random.word()}`.substring(0, 49),
+    label: `node-sdk: Filter Sample Basic Auth App ${faker.lorem.word()}`.substring(0, 49),
     signOnMode: 'BASIC_AUTH',
     settings: {
       app: {

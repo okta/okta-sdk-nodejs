@@ -32,7 +32,7 @@ import {
 } from '@okta/okta-sdk-nodejs';
 
 import utils = require('../utils');
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 let orgUrl = process.env.OKTA_CLIENT_ORGURL;
 
@@ -52,7 +52,7 @@ describe('client.createApplication()', () => {
   it('should allow me to create a bookmark application', async () => {
     const application: BookmarkApplication = {
       name: 'bookmark',
-      label: `node-sdk: Bookmark ${faker.random.words()}`.substring(0, 99),
+      label: `node-sdk: Bookmark ${faker.lorem.words()}`.substring(0, 99),
       signOnMode: 'BOOKMARK',
       settings: {
         app: {
@@ -88,7 +88,7 @@ describe('client.createApplication()', () => {
   it('should allow me to create a basic authentication application', async () => {
     const application: BasicAuthApplication = {
       name: 'template_basic_auth',
-      label: `node-sdk: Sample Basic Auth App - ${faker.random.word()}`.substring(0, 49),
+      label: `node-sdk: Sample Basic Auth App - ${faker.lorem.word()}`.substring(0, 49),
       signOnMode: 'BASIC_AUTH',
       settings: {
         app: {
@@ -124,7 +124,7 @@ describe('client.createApplication()', () => {
   it('should allow me to create a SWA plugin application', async () => {
     const application: BrowserPluginApplication = {
       name: 'template_swa',
-      label: `node-sdk: Sample Plugin App - ${faker.random.word()}`.substring(0, 49),
+      label: `node-sdk: Sample Plugin App - ${faker.lorem.word()}`.substring(0, 49),
       signOnMode: 'BROWSER_PLUGIN',
       settings: {
         app: {
@@ -165,7 +165,7 @@ describe('client.createApplication()', () => {
   it('should allow me to create a 3-field SWA plugin application', async () => {
     const application: BrowserPluginApplication = {
       name: 'template_swa3field',
-      label: `node-sdk: Sample Plugin App 3-field - ${faker.random.word()}`.substring(0, 49),
+      label: `node-sdk: Sample Plugin App 3-field - ${faker.lorem.word()}`.substring(0, 49),
       signOnMode: 'BROWSER_PLUGIN',
       settings: {
         app: {
@@ -212,7 +212,7 @@ describe('client.createApplication()', () => {
   it('should allow me to create a SWA no-plugin application', async () => {
     const application: SecurePasswordStoreApplication = {
       name: 'template_sps',
-      label: `node-sdk: Example SWA App - ${faker.random.word()}`.substring(0, 49),
+      label: `node-sdk: Example SWA App - ${faker.lorem.word()}`.substring(0, 49),
       signOnMode: 'SECURE_PASSWORD_STORE',
       settings: {
         app: {
@@ -267,7 +267,7 @@ describe('client.createApplication()', () => {
     }
 
     const application: AutoLoginApplication = {
-      label: `node-sdk: Example Custom SWA App - ${faker.random.word()}`,
+      label: `node-sdk: Example Custom SWA App - ${faker.lorem.word()}`,
       visibility: {
         autoSubmitToolbar: false,
         hide: {
@@ -358,7 +358,7 @@ describe('client.createApplication()', () => {
   it.skip('should allow me to create a custom WS-Fed application', async () => {
     const application: WsFederationApplication = {
       name: 'template_wsfed',
-      label: `node-sdk: Sample WS-Fed App - ${faker.random.word()}`.substring(0, 49),
+      label: `node-sdk: Sample WS-Fed App - ${faker.lorem.word()}`.substring(0, 49),
       signOnMode: 'WS_FEDERATION',
       settings: {
         app: {
@@ -414,7 +414,7 @@ describe('client.createApplication()', () => {
   it('should allow me to create a OIDC client application', async () => {
     const application: OpenIdConnectApplication = {
       name: 'oidc_client',
-      label: `node-sdk: Sample Client - ${faker.random.word()}`.substring(0, 49),
+      label: `node-sdk: Sample Client - ${faker.lorem.word()}`.substring(0, 49),
       signOnMode: 'OPENID_CONNECT',
       credentials: {
         oauthClient: {

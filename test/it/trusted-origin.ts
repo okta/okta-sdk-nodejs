@@ -8,7 +8,7 @@ import {
   Client
 } from '@okta/okta-sdk-nodejs';
 import getMockTrustedOrigin = require('./mocks/trusted-origin');
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 let orgUrl = process.env.OKTA_CLIENT_ORGURL;
 
@@ -85,7 +85,7 @@ describe('Trusted Origin API', () => {
         for (let i = 0 ; i < 2 ; i++) {
           const mockOrigin: TrustedOrigin = {
             ...getMockTrustedOrigin(),
-            name: `node-sdk: ${prefix} ${i} ${faker.random.word()}`.substring(0, 49)
+            name: `node-sdk: ${prefix} ${i} ${faker.lorem.word()}`.substring(0, 49)
           };
           if (prefix === 'TO_CORS') {
             mockOrigin.scopes = [

@@ -11,7 +11,7 @@ import {
   RoleTarget,
   OrgSetting,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import utils = require('../utils');
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -47,13 +47,13 @@ const appAdminUserData = {
 
 const appAdminGroupData = {
   profile: {
-    name: `node-sdk: App Admin Group ${faker.random.word()}`.substring(0, 49)
+    name: `node-sdk: App Admin Group ${faker.lorem.word()}`.substring(0, 49)
   }
 };
 
 const userAdminGroupData = {
   profile: {
-    name: `node-sdk: User Admin Group ${faker.random.word()}`.substring(0, 49)
+    name: `node-sdk: User Admin Group ${faker.lorem.word()}`.substring(0, 49)
   }
 };
 

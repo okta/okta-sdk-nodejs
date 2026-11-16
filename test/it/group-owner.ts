@@ -6,7 +6,7 @@ import {
   GroupOwner,
   User,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import utils = require('../utils');
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -24,7 +24,7 @@ const client = new Client({
 
 const groupData = {
   profile: {
-    name: `node-sdk: Group Owner ${faker.random.word()}`.substring(0, 49)
+    name: `node-sdk: Group Owner ${faker.lorem.word()}`.substring(0, 49)
   }
 };
 

@@ -4,7 +4,7 @@ import {
   LogStreamAwsPutSchema,
   LogStreamAws,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import { expect } from 'chai';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -22,8 +22,8 @@ describe('LogStreamApi', () => {
   let logStream: LogStreamAws;
 
   it('Create', async () => {
-    const name = `node-sdk: LogStream ${faker.random.word()}`.substring(0, 49);
-    const eventSourceName = `node-sdk-${faker.random.word()}`;
+    const name = `node-sdk: LogStream ${faker.lorem.word()}`.substring(0, 49);
+    const eventSourceName = `node-sdk-${faker.lorem.word()}`;
     const logStreamRequest: LogStreamAwsPutSchema = {
       type: 'aws_eventbridge',
       name,
@@ -43,7 +43,7 @@ describe('LogStreamApi', () => {
   });
 
   it('Update', async () => {
-    const name = `node-sdk: LogStream ${faker.random.word()}`.substring(0, 49);
+    const name = `node-sdk: LogStream ${faker.lorem.word()}`.substring(0, 49);
     const logStreamRequest: LogStreamAwsPutSchema = {
       name,
       type: logStream.type,

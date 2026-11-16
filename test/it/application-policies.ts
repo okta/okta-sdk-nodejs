@@ -6,7 +6,7 @@ import {
   AccessPolicy,
 } from '@okta/okta-sdk-nodejs';
 import utils = require('../utils');
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 type HttpError = { status?: number; statusCode?: number };
 
@@ -30,9 +30,9 @@ describe('ApplicationPoliciesApi', () => {
       application: utils.getOIDCApplication()
     }) as OpenIdConnectApplication;
 
-    // Policy names must be unique in the org, and faker.random.word() only has ~1400 values, so
+    // Policy names must be unique in the org, and faker.lorem.word() only has ~1400 values, so
     // it collided with leftovers from earlier runs (400 E0000001 name: Policy name already in use).
-    const policyName = `node-sdk: Policy ${faker.random.alphaNumeric(10)}`.substring(0, 49);
+    const policyName = `node-sdk: Policy ${faker.string.alphanumeric(10)}`.substring(0, 49);
     const policyData: AccessPolicy = {
       type: 'ACCESS_POLICY',
       status: 'ACTIVE',

@@ -1,8 +1,8 @@
-const faker = require('@faker-js/faker');
+const { faker } = require('@faker-js/faker');
 
 module.exports = () => ({
   name: 'oidc_client',
-  label: `node-sdk: ${faker.random.word().substring(0, 49)}`,
+  label: `node-sdk: ${faker.lorem.word().substring(0, 49)}`,
   signOnMode: 'OPENID_CONNECT',
   settings: {
     oauthClient: {
