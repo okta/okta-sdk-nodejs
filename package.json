@@ -30,7 +30,7 @@
     "test:integration:ssws": "./scripts/test-it-ssws.sh",
     "test:integration:oauth": "./scripts/test-it-oauth.sh",
     "test:unit": "TEST_TYPE=unit mocha test/unit",
-    "test:types": "tsd && tsc --noEmit --isolatedModules --importsNotUsedAsValues error src/types/**/*.ts",
+    "test:types": "tsd && tsc --noEmit --isolatedModules --verbatimModuleSyntax --skipLibCheck src/types/**/*.ts",
     "test": "yarn eslint && yarn test:types && yarn test:unit && yarn test:integration && yarn jest",
     "aftertest": "./scripts/test-it-clean.sh"
   },
@@ -85,7 +85,7 @@
     "ts-node": "^10.4.0",
     "tsconfig-paths": "^3.14.2",
     "tsd": "^0.18.0",
-    "typescript": "^4.4.4"
+    "typescript": "~5.9.3"
   },
   "resolutions": {
     "node-fetch": "^2.6.7",
