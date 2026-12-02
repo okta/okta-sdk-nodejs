@@ -1,12 +1,20 @@
 # Okta Node SDK Changelog
 
-# Unreleased
+# 8.3.0
 
 ### Fixes
+
+- [#532](https://github.com/okta/okta-sdk-nodejs/pull/532) fix: sign DPoP proofs with the algorithm matching the private key - `PrivateKey` authorization with an EC private key failed on every request with `unsupported algorithm`, because the DPoP proof was always signed with `RS256`. The proof is now signed with the key's own algorithm (`RS256` for RSA, `ES256`/`ES384` for EC). EC keys without an explicit `alg` now default to the algorithm for their curve (P-256 → `ES256`, P-384 → `ES384`), which also fixes the `client_assertion` for P-384 keys.
+
+- [#534](https://github.com/okta/okta-sdk-nodejs/pull/534) fix: decode path characters in the DPoP `htu` claim - Requests whose path contains a percent-encoded parameter (for example `userApi.getUser({ userId: 'test@example.com' })`) failed with `400 invalid_dpop_proof`. The `htu` claim now decodes characters that are valid unencoded in a path segment (such as `@`, `+`, `'`), while keeping encodings that change the meaning of the path (`%2F`, `%3F`, `%23`, `%25`, encoded dot-segments). The request URL itself is unchanged, and the fragment is now stripped from `htu` as well as the query.
 
 - [#533](https://github.com/okta/okta-sdk-nodejs/pull/533) fix: treat `maxRetries: 0` as unlimited retries, as documented - `DefaultRequestExecutor` now retries 429 responses without limit when `maxRetries` is `0`, matching the README. Retries are still bounded by `requestTimeout` when one is set.
 
   > **Behavior change:** previously `maxRetries: 0` effectively disabled retries. If you relied on that, use `RequestExecutor` instead of `DefaultRequestExecutor`, or set `requestTimeout`.
+
+### Dependencies
+
+- [#537](https://github.com/okta/okta-sdk-nodejs/pull/537) chore(deps): consolidate Dependabot lockfile bumps - includes security updates for `node-forge` (1.4.0 to 1.4.3, GHSA-3cc4-3294-vgjf) and `ws` (7.5.10 to 7.5.13), plus `markdown-it`, `sanitize-html`, `moment`, `js-yaml`, `browserslist` and related transitive packages.
 
 # 8.1.0
 
