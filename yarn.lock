@@ -376,7 +376,7 @@
 
 "@faker-js/faker@^10.6.0":
   version "10.6.0"
-  resolved "https://artifactory.es.atko.services/artifactory/api/npm/npm-okta-master/@faker-js/faker/-/faker-10.6.0.tgz#b6b0248f0f59e0ac69ad6803167d58bb824f929d"
+  resolved "https://registry.yarnpkg.com/@faker-js/faker/-/faker-10.6.0.tgz#b6b0248f0f59e0ac69ad6803167d58bb824f929d"
   integrity sha512-3RQHgEtvL1Frl/d1cSreo7qhJ3Gk1OdNUai/CtZ8G+wYeRQnJih3s9xJ9/kgYekPQRdwgh0HXRPqMlzWGwivIQ==
 
 "@humanwhocodes/config-array@^0.13.0":
@@ -4544,7 +4544,7 @@ typedarray-to-buffer@^3.1.5:
 
 typescript@~5.9.3:
   version "5.9.3"
-  resolved "https://artifactory.es.atko.services/artifactory/api/npm/npm-okta-master/typescript/-/typescript-5.9.3.tgz#5b4f59e15310ab17a216f5d6cf53ee476ede670f"
+  resolved "https://registry.yarnpkg.com/typescript/-/typescript-5.9.3.tgz#5b4f59e15310ab17a216f5d6cf53ee476ede670f"
   integrity sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==
 
 uc.micro@^2.0.0, uc.micro@^2.1.0:
