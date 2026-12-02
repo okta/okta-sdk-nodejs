@@ -41,6 +41,12 @@ describe('DPoP htu claim', () => {
       expect(getHtu(`${baseUrl}/api/v1/users/100%2540`)).to.equal(`${baseUrl}/api/v1/users/100%2540`);
     });
 
+    it('does not decode encoded dot-segments', () => {
+      expect(getHtu(`${baseUrl}/api/v1/users/%2E%2E/groups`)).to.equal(`${baseUrl}/api/v1/users/%2E%2E/groups`);
+      expect(getHtu(`${baseUrl}/api/v1/users/%2e/groups`)).to.equal(`${baseUrl}/api/v1/users/%2e/groups`);
+      expect(getHtu(`${baseUrl}/api/v1/users/a%2Eb`)).to.equal(`${baseUrl}/api/v1/users/a.b`);
+    });
+
     it('keeps encodings of spaces and non-ASCII bytes', () => {
       expect(getHtu(`${baseUrl}/api/v1/users/a%20b`)).to.equal(`${baseUrl}/api/v1/users/a%20b`);
       expect(getHtu(`${baseUrl}/api/v1/users/%C3%BC%40x.com`)).to.equal(`${baseUrl}/api/v1/users/%C3%BC@x.com`);

@@ -24,10 +24,14 @@ const PCHAR_SPECIALS = new Set(['-', '.', '_', '~', '!', '$', '&', '\'', '(', ')
 // change the meaning of the path (eg. `%2F`, `%25`) are kept as is.
 function getHtu(url) {
   const urlWithoutQuery = url.split(/[?#]/)[0];
-  return urlWithoutQuery.replace(/%([0-9A-Fa-f]{2})/g, (match, hex) => {
-    const char = String.fromCharCode(parseInt(hex, 16));
-    return /[A-Za-z0-9]/.test(char) || PCHAR_SPECIALS.has(char) ? char : match;
-  });
+  return urlWithoutQuery.split('/').map(segment => {
+    const decoded = segment.replace(/%([0-9A-Fa-f]{2})/g, (match, hex) => {
+      const char = String.fromCharCode(parseInt(hex, 16));
+      return /[A-Za-z0-9]/.test(char) || PCHAR_SPECIALS.has(char) ? char : match;
+    });
+    // Decoding must not turn a segment into a dot-segment (`.` / `..`), which would change the path
+    return decoded === '.' || decoded === '..' ? segment : decoded;
+  }).join('/');
 }
 
 // Generate a new DPoP Proof JWT
