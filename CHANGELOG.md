@@ -1,5 +1,13 @@
 # Okta Node SDK Changelog
 
+# Unreleased
+
+### Fixes
+
+- [#533](https://github.com/okta/okta-sdk-nodejs/pull/533) fix: treat `maxRetries: 0` as unlimited retries, as documented - `DefaultRequestExecutor` now retries 429 responses without limit when `maxRetries` is `0`, matching the README. Retries are still bounded by `requestTimeout` when one is set.
+
+  > **Behavior change:** previously `maxRetries: 0` effectively disabled retries. If you relied on that, use `RequestExecutor` instead of `DefaultRequestExecutor`, or set `requestTimeout`.
+
 # 8.1.0
 
 ### Fixes
