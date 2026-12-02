@@ -8,7 +8,9 @@ let config = {
   extension: [
     'ts', 'js'
   ],
-  timeout: 0
+  timeout: 0,
+  // Node >= 22.18 strips TS types natively and rejects `import x = require()`; let ts-node compile instead
+  'node-option': ['no-experimental-strip-types'],
 };
 
 if (process.env.TEST_TYPE === 'it') {
