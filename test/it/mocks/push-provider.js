@@ -1,8 +1,8 @@
-const faker = require('@faker-js/faker');
+const { faker } = require('@faker-js/faker');
  
  module.exports.getAPNSConfiguration = () => ({
   'providerType': 'APNS',
-  'name': `node-sdk: Config ${faker.random.word().substring(0, 49)}`,
+  'name': `node-sdk: Config ${faker.lorem.word().substring(0, 49)}`,
   'configuration': {
     'keyId': 'ABC123DEFG',
     'teamId': 'DEF123GHIJ',
@@ -13,7 +13,7 @@ const faker = require('@faker-js/faker');
 
 module.exports.getFCMConfiguration = () => ({
   'providerType': 'FCM',
-  'name': `node-sdk: Config ${faker.random.word().substring(0, 49)}`,
+  'name': `node-sdk: Config ${faker.lorem.word().substring(0, 49)}`,
   'configuration': {
     'serviceAccountJson': 'encoded json from .json file',
     'fileName': 'filename.json'

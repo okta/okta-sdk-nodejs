@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import {
   Collection,
   DefaultRequestExecutor,
@@ -133,7 +133,7 @@ describe('User Type API', async () => {
     });
 
     it('should update name for userType', async () => {
-      userType.description = faker.random.word();
+      userType.description = faker.lorem.word();
       const updatedUserType = await client.userTypeApi.updateUserType({
         typeId: userType.id,
         userType
@@ -143,7 +143,7 @@ describe('User Type API', async () => {
     });
 
     it('should replace userType with a new resource', async () => {
-      mockType.description = faker.random.word();
+      mockType.description = faker.lorem.word();
       const replacedUserType = await client.userTypeApi.replaceUserType({
         typeId: userType.id,
         userType: mockType as Required<UserType>

@@ -4,7 +4,7 @@ import {
   DetailedHookKeyInstance,
   HookKey,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import { expect } from 'chai';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -22,7 +22,7 @@ describe('HookKeyApi', () => {
   let hookKey: DetailedHookKeyInstance;
 
   it('Create', async () => {
-    const name = `node-sdk: HookKey ${faker.random.word()}`.substring(0, 49);
+    const name = `node-sdk: HookKey ${faker.lorem.word()}`.substring(0, 49);
     hookKey = await client.hookKeyApi.createHookKey({
       keyRequest: {
         name
@@ -41,7 +41,7 @@ describe('HookKeyApi', () => {
   });
 
   it('Replace', async () => {
-    const name = `node-sdk: HookKey ${faker.random.word()}`.substring(0, 49);
+    const name = `node-sdk: HookKey ${faker.lorem.word()}`.substring(0, 49);
     const updatedHookKey = await client.hookKeyApi.replaceHookKey({
       hookKeyId: hookKey.id,
       keyRequest: {

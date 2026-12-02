@@ -1,6 +1,6 @@
 import { expect } from 'chai';
 import { spy } from 'sinon';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 import {
   Application,
@@ -30,7 +30,7 @@ describe('client.listApplicationGroupAssignments()', () => {
 
     const group = {
       profile: {
-        name: `node-sdk: Application list group ${faker.random.word()}`.substring(0, 49)
+        name: `node-sdk: Application list group ${faker.lorem.word()}`.substring(0, 49)
       }
     };
 

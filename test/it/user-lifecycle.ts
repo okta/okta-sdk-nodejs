@@ -1,7 +1,7 @@
 import { expect } from 'chai';
 import utils = require('../utils');
 import { Client, DefaultRequestExecutor } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 let orgUrl = process.env.OKTA_CLIENT_ORGURL;
 
@@ -17,7 +17,7 @@ const client = new Client({
 });
 
 const newUser = {
-  profile: utils.getMockProfile(`mock-user-${faker.random.word()}`),
+  profile: utils.getMockProfile(`mock-user-${faker.lorem.word()}`),
   credentials: {
     password: { value: 'Abcd1234#@' }
   }

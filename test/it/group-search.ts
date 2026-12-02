@@ -1,4 +1,4 @@
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import { expect } from 'chai';
 import { spy } from 'sinon';
 import utils = require('../utils');
@@ -25,7 +25,7 @@ const createTestGroups = async () => {
   const createdGroups: Group[] = [];
   for (const prefix of namePrefixes) {
     for (let i = 0 ; i < 2 ; i++) {
-      const groupName = `node-sdk: Search ${prefix} ${i} ${faker.random.word()}`.substring(0, 49);
+      const groupName = `node-sdk: Search ${prefix} ${i} ${faker.lorem.word()}`.substring(0, 49);
       const newGroup: CreateGroupRequest = {
         profile: {
           name: groupName

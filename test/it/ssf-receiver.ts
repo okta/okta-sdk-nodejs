@@ -3,7 +3,7 @@ import {
   DefaultRequestExecutor,
   SecurityEventsProviderResponse,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import { expect } from 'chai';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -21,7 +21,7 @@ describe('SSFReceiverApi', () => {
   let provider: SecurityEventsProviderResponse;
 
   it('Create provider with well-known URL', async () => {
-    const name = `node-sdk: SecEvProvider ${faker.random.word()}`.substring(0, 49);
+    const name = `node-sdk: SecEvProvider ${faker.lorem.word()}`.substring(0, 49);
     const well_known_url = 'https://bolt.okta.com/.well-known/ssf-configuration';
     provider = await client.ssfReceiverApi.createSecurityEventsProviderInstance({
       instance: {
@@ -60,7 +60,7 @@ describe('SSFReceiverApi', () => {
   });
 
   it('Update', async () => {
-    const name = `node-sdk: SecEvProvider ${faker.random.word()}`.substring(0, 49);
+    const name = `node-sdk: SecEvProvider ${faker.lorem.word()}`.substring(0, 49);
     const well_known_url = provider.settings.well_known_url;
     provider = await client.ssfReceiverApi.replaceSecurityEventsProviderInstance({
       securityEventProviderId: provider.id,

@@ -1,5 +1,5 @@
 
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import { expect } from 'chai';
 
 import { Client, GroupSchema } from '@okta/okta-sdk-nodejs';
@@ -16,7 +16,7 @@ const getCustomPropertiesKeys = (groupSchema: GroupSchema) => {
 
 describe('Group Schema API', () => {
   it('allows fetching and updating group schema', async () => {
-    const customAttributeName = faker.random.word();
+    const customAttributeName = faker.lorem.word();
     let groupSchema = await client.schemaApi.getGroupSchema();
     expect(Object.keys(groupSchema.definitions)).to.include('base');
     expect(Object.keys(groupSchema.definitions)).to.include('custom');

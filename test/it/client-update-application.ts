@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 import { Client, Application, DefaultRequestExecutor } from '@okta/okta-sdk-nodejs';
 import utils = require('../utils');
@@ -28,7 +28,7 @@ describe('client.updateApplication()', () => {
       await utils.removeAppByLabel(client, application.label);
       createdApplication = await client.applicationApi.createApplication({application});
 
-      const updatedLabel = faker.random.word();
+      const updatedLabel = faker.lorem.word();
       createdApplication.label = updatedLabel;
       await client.applicationApi.replaceApplication({appId: createdApplication.id, application: createdApplication});
       expect(createdApplication.label).to.equal(updatedLabel);

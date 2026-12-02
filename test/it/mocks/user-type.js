@@ -1,7 +1,7 @@
-const faker = require('@faker-js/faker');
+const { faker } = require('@faker-js/faker');
 
 module.exports = () => {
-  const name = faker.random.words().replace(/[^0-9A-Za-z]/g, '');
+  const name = faker.lorem.words().replace(/[^0-9A-Za-z]/g, '');
   return {
     description: name,
     displayName: 'node-sdk: ' + name,

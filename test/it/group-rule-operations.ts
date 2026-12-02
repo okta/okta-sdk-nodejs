@@ -1,6 +1,6 @@
 import { expect } from 'chai';
 import { spy } from 'sinon';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 import utils = require('../utils');
 import { Client, CreateGroupRuleRequest, DefaultRequestExecutor, GroupRule } from '@okta/okta-sdk-nodejs';
@@ -22,7 +22,7 @@ describe('Group-Rule API tests', () => {
   it('should implement the CRUD APIs for group-rule operations', async () => {
     // 1. Create a user and a group
     const newUser = {
-      profile: utils.getMockProfile(`group-rule-operations-${faker.random.word()}`),
+      profile: utils.getMockProfile(`group-rule-operations-${faker.lorem.word()}`),
       credentials: {
         password: {value: 'Abcd1234#@'}
       }
@@ -30,7 +30,7 @@ describe('Group-Rule API tests', () => {
 
     const newGroup = {
       profile: {
-        name: `node-sdk: Group-Rule API Test Group ${faker.random.word()}`.substring(0, 49),
+        name: `node-sdk: Group-Rule API Test Group ${faker.lorem.word()}`.substring(0, 49),
       }
     };
 
@@ -51,7 +51,7 @@ describe('Group-Rule API tests', () => {
       for (let i = 0 ; i < 2 ; i++) {
         const rule: CreateGroupRuleRequest = {
           type: 'group_rule',
-          name: `node-sdk: ${prefix} ${i} ${faker.random.word().substring(0, 49)}`,
+          name: `node-sdk: ${prefix} ${i} ${faker.lorem.word().substring(0, 49)}`,
           conditions: {
             people: {
               users: {
@@ -123,7 +123,7 @@ describe('Group-Rule API tests', () => {
     // 4. Deactivate the rule and update it
     await client.groupApi.deactivateGroupRule({ruleId: firstRule.id});
 
-    firstRule.name = `node-sdk: ${faker.random.word()}`;
+    firstRule.name = `node-sdk: ${faker.lorem.word()}`;
     firstRule.conditions.expression.value = 'user.lastName=="incorrect"';
     const updatedRule = await client.groupApi.replaceGroupRule({ruleId: firstRule.id, groupRule: firstRule});
     await client.groupApi.activateGroupRule({ruleId: updatedRule.id});

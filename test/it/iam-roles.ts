@@ -6,7 +6,7 @@ import {
   IamRole,
   CreateUpdateIamRolePermissionRequest,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
 const client = new Client({
@@ -22,7 +22,7 @@ const client = new Client({
 describe('Roles API', () => {
   it('Create / update / get / delete custom role', async () => {
     // create
-    const customRoleLabel = `node-sdk: Custom role - ${faker.random.word()}`.substring(0, 49);
+    const customRoleLabel = `node-sdk: Custom role - ${faker.lorem.word()}`.substring(0, 49);
     const customRoleInstance: CreateIamRoleRequest = {
       label: customRoleLabel,
       description: customRoleLabel,
@@ -66,7 +66,7 @@ describe('Roles API', () => {
     let customRole: IamRole;
 
     before(async () => {
-      const customRoleLabel = `node-sdk: Custom role - ${faker.random.word()}`.substring(0, 49);
+      const customRoleLabel = `node-sdk: Custom role - ${faker.lorem.word()}`.substring(0, 49);
       const customRoleInstance: CreateIamRoleRequest = {
         label: customRoleLabel,
         description: customRoleLabel,

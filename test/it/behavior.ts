@@ -12,7 +12,7 @@ import {
 } from '@okta/okta-sdk-nodejs';
 import getMockBehaviorRule = require('./mocks/behavior-rule.js');
 let orgUrl = process.env.OKTA_CLIENT_ORGURL;
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 if (process.env.OKTA_USE_MOCK) {
   orgUrl = `${orgUrl}/behaviors`;
@@ -191,7 +191,7 @@ describe('Behavior API', () => {
           const rule = await client.behaviorApi.createBehaviorDetectionRule({
             rule: {
               ...getMockBehaviorRule(type),
-              name: `node-sdk: ${type} ${i} ${faker.random.word()}`.substring(0, 49),
+              name: `node-sdk: ${type} ${i} ${faker.lorem.word()}`.substring(0, 49),
             },
           });
           rules.push(rule);

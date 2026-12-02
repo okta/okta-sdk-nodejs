@@ -6,7 +6,7 @@ import {
   DefaultRequestExecutor
 } from '@okta/okta-sdk-nodejs';
 import getMockAuthorizationServer = require('./mocks/authorization-server');
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 let orgUrl = process.env.OKTA_CLIENT_ORGURL;
 
@@ -49,7 +49,7 @@ describe('Authorization Server Crud API', () => {
         for (let i = 0 ; i < 2 ; i++) {
           const newServer = {
             ...getMockAuthorizationServer(),
-            name: `node-sdk: ${prefix} ${i} ${faker.random.word()}`.substring(0, 49)
+            name: `node-sdk: ${prefix} ${i} ${faker.lorem.word()}`.substring(0, 49)
           };
           const createdServer = await client.authorizationServerApi.createAuthorizationServer({authorizationServer: newServer});
           createdServers.push(createdServer);

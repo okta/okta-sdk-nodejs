@@ -1,8 +1,8 @@
-const faker = require('@faker-js/faker');
+const { faker } = require('@faker-js/faker');
 
 module.exports = () => ({
   type: 'GOOGLE',
-  name: `node-sdk: Google ${faker.random.word().substring(0, 49)}`,
+  name: `node-sdk: Google ${faker.lorem.word().substring(0, 49)}`,
   issuerMode: 'ORG_URL',
   protocol: {
     endpoints: {

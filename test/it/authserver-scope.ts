@@ -9,7 +9,7 @@ import {
 } from '@okta/okta-sdk-nodejs';
 import getMockAuthorizationServer = require('./mocks/authorization-server');
 import mockScope = require('./mocks/scope.json');
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 let orgUrl = process.env.OKTA_CLIENT_ORGURL;
 
@@ -67,7 +67,7 @@ describe('Authorization Server Scope API', () => {
       ];
       for (const prefix of namePrefixes) {
         for (let i = 0 ; i < 2 ; i++) {
-          const suf = faker.random.word();
+          const suf = faker.lorem.word();
           const mockScope: OAuth2Scope = {
             name: `${prefix}:${suf}`,
             description: suf,

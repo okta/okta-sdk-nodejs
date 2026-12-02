@@ -6,7 +6,7 @@ import {
   PageRoot,
   Brand,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
 const client = new Client({
@@ -31,7 +31,7 @@ describe('Custom Pages API', () => {
   before(async () => {
     brandId = await getBrandId();
 
-    const brandName = `node-sdk: Brand ${faker.random.word()}`.substring(0, 49);
+    const brandName = `node-sdk: Brand ${faker.lorem.word()}`.substring(0, 49);
     customBrand = await client.customizationApi.createBrand({
       CreateBrandRequest: {
         name: brandName

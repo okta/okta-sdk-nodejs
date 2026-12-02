@@ -8,7 +8,7 @@ import {
   InlineHookChannelHttpCreate,
   InlineHookCreate,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import getMockInlineHook = require('./mocks/inlinehook');
 
 let orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -88,7 +88,7 @@ describe('Inline Hook Crud API', () => {
     });
 
     it('should update name for created inlineHook', async () => {
-      inlineHook.name = `node-sdk: Mock inline hook updated ${faker.random.word()}`.substring(0, 49);
+      inlineHook.name = `node-sdk: Mock inline hook updated ${faker.lorem.word()}`.substring(0, 49);
       (inlineHook.channel as InlineHookChannelHttpCreate).config.headers[0].value = 'my-header-value-updated';
       (inlineHook.channel as InlineHookChannelHttpCreate).config.authScheme.value = 'my-shared-secret-updated';
       const updatedInlineHook = await client.inlineHookApi.replaceInlineHook({inlineHookId: inlineHook.id, inlineHook});

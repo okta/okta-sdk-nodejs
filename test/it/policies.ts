@@ -8,7 +8,7 @@ import {
   OktaSignOnPolicyRuleSignonActions,
   PasswordPolicy,
 } from '@okta/okta-sdk-nodejs';
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 import { expect } from 'chai';
 
 let orgUrl = process.env.OKTA_CLIENT_ORGURL;
@@ -30,7 +30,7 @@ describe('Policy Scenarios', () => {
     const policy: OktaSignOnPolicy = {
       type: 'OKTA_SIGN_ON',
       status: 'ACTIVE',
-      name: `node-sdk: CreateSignOnPolicy ${faker.random.word()}`.substring(0, 49), // policy name length is limited to 50 characters
+      name: `node-sdk: CreateSignOnPolicy ${faker.lorem.word()}`.substring(0, 49), // policy name length is limited to 50 characters
       description: 'The default policy applies in all situations if no other policy applies.',
     };
     const createdPolicy = await client.policyApi.createPolicy({policy});
@@ -47,7 +47,7 @@ describe('Policy Scenarios', () => {
     const policy: OktaSignOnPolicy = {
       type: 'OKTA_SIGN_ON',
       status: 'ACTIVE',
-      name: `node-sdk: GetPolicy ${faker.random.word()}`.substring(0, 49),
+      name: `node-sdk: GetPolicy ${faker.lorem.word()}`.substring(0, 49),
       description: 'The default policy applies in all situations if no other policy applies.',
     };
     const createdPolicy = await client.policyApi.createPolicy({policy});
@@ -65,7 +65,7 @@ describe('Policy Scenarios', () => {
     // 1. Create a new group
     const newGroup = {
       profile: {
-        name: `node-sdk: Get Test Group ${faker.random.word()}`.substring(0, 49)
+        name: `node-sdk: Get Test Group ${faker.lorem.word()}`.substring(0, 49)
       }
     };
 
@@ -79,7 +79,7 @@ describe('Policy Scenarios', () => {
     const policy: OktaSignOnPolicy = {
       type: 'OKTA_SIGN_ON',
       status: 'ACTIVE',
-      name: `node-sdk: PolicyWithConditions ${faker.random.word()}`.substring(0, 49),
+      name: `node-sdk: PolicyWithConditions ${faker.lorem.word()}`.substring(0, 49),
       description: 'The default policy applies in all situations if no other policy applies.',
       conditions: {
         people: {
@@ -105,7 +105,7 @@ describe('Policy Scenarios', () => {
   });
 
   it('can get policy by type', async () => {
-    const policy1Name = `node-sdk: PoliciesByType ${faker.random.word()}`.substring(0, 49);
+    const policy1Name = `node-sdk: PoliciesByType ${faker.lorem.word()}`.substring(0, 49);
     const policy1: OktaSignOnPolicy = {
       type: 'OKTA_SIGN_ON',
       status: 'ACTIVE',
@@ -113,7 +113,7 @@ describe('Policy Scenarios', () => {
       description: 'The default policy applies in all situations if no other policy applies.',
     };
 
-    const policy2Name = `node-sdk: Password PoliciesByType ${faker.random.word()}`.substring(0, 49);
+    const policy2Name = `node-sdk: Password PoliciesByType ${faker.lorem.word()}`.substring(0, 49);
     const policy2: PasswordPolicy = {
       type: 'PASSWORD',
       status: 'ACTIVE',
@@ -157,7 +157,7 @@ describe('Policy Scenarios', () => {
     const policyobj: OktaSignOnPolicy = {
       type: 'OKTA_SIGN_ON',
       status: 'ACTIVE',
-      name: `node-sdk: DeletePolicy ${faker.random.word()}`.substring(0, 49),
+      name: `node-sdk: DeletePolicy ${faker.lorem.word()}`.substring(0, 49),
       description: 'The default policy applies in all situations if no other policy applies.',
     };
     const createdPolicy = await client.policyApi.createPolicy({ policy: policyobj });
@@ -178,7 +178,7 @@ describe('Policy Scenarios', () => {
   });
 
   it('can update a policy', async () => {
-    const policyName = `node-sdk: UpdatePolicy ${faker.random.word()}`.substring(0, 49);
+    const policyName = `node-sdk: UpdatePolicy ${faker.lorem.word()}`.substring(0, 49);
     const policy: OktaSignOnPolicy = {
       type: 'OKTA_SIGN_ON',
       status: 'ACTIVE',
@@ -188,7 +188,7 @@ describe('Policy Scenarios', () => {
 
     const createdPolicy = await client.policyApi.createPolicy({policy});
 
-    createdPolicy.name = `node-sdk: Updated ${faker.random.word()}`.substring(0, 49);
+    createdPolicy.name = `node-sdk: Updated ${faker.lorem.word()}`.substring(0, 49);
 
     await client.policyApi.replacePolicy({
       policyId: createdPolicy.id,
@@ -205,7 +205,7 @@ describe('Policy Scenarios', () => {
     const policy: OktaSignOnPolicy = {
       type: 'OKTA_SIGN_ON',
       status: 'ACTIVE',
-      name: `node-sdk: ActivatePolicy ${faker.random.word()}`.substring(0, 49),
+      name: `node-sdk: ActivatePolicy ${faker.lorem.word()}`.substring(0, 49),
       description: 'The default policy applies in all situations if no other policy applies.',
     };
 
@@ -231,7 +231,7 @@ describe('Policy Scenarios', () => {
     const policy: OktaSignOnPolicy = {
       type: 'OKTA_SIGN_ON',
       status: 'ACTIVE',
-      name: `node-sdk: PolicyWithRule ${faker.random.word()}`.substring(0, 49),
+      name: `node-sdk: PolicyWithRule ${faker.lorem.word()}`.substring(0, 49),
       description: 'The default policy applies in all situations if no other policy applies.',
     };
     const createdPolicy = await client.policyApi.createPolicy({policy});
@@ -243,7 +243,7 @@ describe('Policy Scenarios', () => {
       signon: policyRuleActionSignOn
     };
 
-    const policyRuleName = `node-sdk: PolicyRule ${faker.random.word()}`.substring(0, 49);
+    const policyRuleName = `node-sdk: PolicyRule ${faker.lorem.word()}`.substring(0, 49);
     const policyRule: OktaSignOnPolicyRule = {
       name: policyRuleName,
       type: 'SIGN_ON',

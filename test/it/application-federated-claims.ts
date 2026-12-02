@@ -6,7 +6,7 @@ import {
   FederatedClaim,
 } from '@okta/okta-sdk-nodejs';
 import utils = require('../utils');
-import faker = require('@faker-js/faker');
+import { faker } from '@faker-js/faker';
 
 const orgUrl = process.env.OKTA_CLIENT_ORGURL;
 const client = new Client({
@@ -47,7 +47,7 @@ describe('ApplicationSSOFederatedClaimsApi', () => {
       appId: application.id,
       federatedClaimRequestBody: {
         expression: '11',
-        name: `node-sdk: Claim ${faker.random.word()}`.substring(0, 49)
+        name: `node-sdk: Claim ${faker.lorem.word()}`.substring(0, 49)
       }
     });
     expect(claim.expression).to.eq('11');
