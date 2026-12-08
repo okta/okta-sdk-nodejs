@@ -14,6 +14,14 @@
 const parseLinkHeader = require('parse-link-header');
 const { RequestContext, ResponseContext } = require('./generated/http/http');
 
+function getOrigin(uri) {
+  try {
+    return new URL(uri).origin;
+  } catch (e) {
+    return null;
+  }
+}
+
 /**
  * Provides an interface to iterate over all objects in a collection that has pagination via Link headers
  */
@@ -22,12 +30,15 @@ class Collection {
   /**
    * Creates an instance of Collection.
    * @param {ApiClient} client A reference to the top-level api client
-   * @param {String} uri E.g. /api/v1/resources
+   * @param {String} uri Absolute URL of the first page, e.g. https://{yourOktaDomain}/api/v1/users. Pagination links are only followed within its origin
    * @param {Object} Ctor Class of each item in the collection
    * @param {Request} [request] Fetch API request object
    */
   constructor(httpApi, uri, factory, request) {
     this.nextUri = uri;
+    // Pagination links are only followed within the origin of the initial request,
+    // so that credentials attached by the http client are never sent to another host
+    this.origin = getOrigin(uri);
     this.httpApi = httpApi;
     this.factory = factory;
     this.currentItems = [];
@@ -93,13 +104,31 @@ class Collection {
         if (link) {
           const parsed = parseLinkHeader(link);
           if (parsed.next) {
-            this.nextUri = parsed.next.url;
+            this.nextUri = this.resolveNextUri(parsed.next.url);
             return res instanceof ResponseContext ? this.factory.parseResponse(res) : res.json();
           }
         }
         this.nextUri = undefined;
         return res instanceof ResponseContext ? this.factory.parseResponse(res) : res.json();
       });
+  }
+
+  resolveNextUri(nextUri) {
+    let resolved;
+    if (this.origin) {
+      try {
+        resolved = new URL(nextUri, this.nextUri);
+      } catch (e) {
+        resolved = null;
+      }
+      if (resolved && resolved.origin === this.origin) {
+        return resolved.href;
+      }
+    } else if (!nextUri.startsWith('//') && !getOrigin(nextUri)) {
+      return nextUri;
+    }
+    this.nextUri = undefined;
+    throw new Error(`Pagination link does not match the origin of the collection request: ${nextUri}`);
   }
 
   /**

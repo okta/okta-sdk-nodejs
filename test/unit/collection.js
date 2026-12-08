@@ -84,6 +84,90 @@ describe('Collection', () => {
     });
   });
 
+  describe('pagination link origin validation', () => {
+    function mockPagedClient(pages) {
+      const requested = [];
+      return {
+        requested,
+        http: (uri) => {
+          requested.push(uri);
+          const page = pages[uri];
+          return Promise.resolve({
+            headers: { get: () => page && page.link },
+            json: () => Promise.resolve(page ? page.items : [])
+          });
+        }
+      };
+    }
+    const mockFactory = { createInstance: (item) => item };
+
+    it('follows absolute next links on the same origin', async () => {
+      const client = mockPagedClient({
+        'https://foo.okta.com/api/v1/users': { items: [1], link: '<https://foo.okta.com/api/v1/users?after=1>; rel="next"' },
+        'https://foo.okta.com/api/v1/users?after=1': { items: [2] },
+      });
+      const collection = new Collection(client, 'https://foo.okta.com/api/v1/users', mockFactory);
+      const collected = [];
+      await collection.each(item => {
+        collected.push(item);
+      });
+      expect(collected).to.deep.equal([1, 2]);
+    });
+
+    it('resolves relative next links against the current page', async () => {
+      const client = mockPagedClient({
+        'https://foo.okta.com/api/v1/users': { items: [1], link: '</api/v1/users?after=1>; rel="next"' },
+        'https://foo.okta.com/api/v1/users?after=1': { items: [2] },
+      });
+      const collection = new Collection(client, 'https://foo.okta.com/api/v1/users', mockFactory);
+      const collected = [];
+      await collection.each(item => {
+        collected.push(item);
+      });
+      expect(collected).to.deep.equal([1, 2]);
+    });
+
+    [
+      'https://attacker.example.com/steal',
+      'http://foo.okta.com/api/v1/users?after=1',
+      'https://foo.okta.com:8443/api/v1/users?after=1',
+      'https://foo.okta.com.attacker.example.com/api/v1/users',
+      '//attacker.example.com/steal',
+    ].forEach(nextUrl => {
+      it(`rejects off-origin next link ${nextUrl}`, async () => {
+        const client = mockPagedClient({
+          'https://foo.okta.com/api/v1/users': { items: [1], link: `<${nextUrl}>; rel="next"` },
+        });
+        const collection = new Collection(client, 'https://foo.okta.com/api/v1/users', mockFactory);
+        let error;
+        try {
+          await collection.each(() => {});
+        } catch (e) {
+          error = e;
+        }
+        expect(error).to.be.instanceof(Error);
+        expect(error.message).to.contain('Pagination link does not match the origin');
+        expect(client.requested).to.deep.equal(['https://foo.okta.com/api/v1/users']);
+        expect(collection.nextUri).to.be.undefined;
+      });
+    });
+
+    it('rejects absolute next links when the collection was created with a relative uri', async () => {
+      const client = mockPagedClient({
+        '/': { items: [1], link: '<https://attacker.example.com/steal>; rel="next"' },
+      });
+      const collection = new Collection(client, '/', mockFactory);
+      let error;
+      try {
+        await collection.each(() => {});
+      } catch (e) {
+        error = e;
+      }
+      expect(error).to.be.instanceof(Error);
+      expect(client.requested).to.deep.equal(['/']);
+    });
+  });
+
   describe('.subscribe()', () => {
     it('should throw if next is not provided', () => {
       const collection = new Collection({}, '', {});

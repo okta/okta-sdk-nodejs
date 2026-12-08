@@ -1,5 +1,11 @@
 # Okta Node SDK Changelog
 
+# 8.4.0
+
+### Fixes
+
+- fix: validate pagination `Link` header origin - `Collection` now only follows `rel="next"` pagination links that resolve to the same origin (scheme, host and port) as the initial collection request. Previously, the next-page URL from the `Link` response header was followed verbatim, and the configured `Authorization` header (SSWS, Bearer or DPoP) was attached to that request regardless of its host. Off-origin pagination links now stop iteration and reject with an error.
+
 # 8.3.0
 
 ### Fixes
