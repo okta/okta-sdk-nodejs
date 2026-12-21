@@ -854,20 +854,19 @@ const client = new okta.Client({
 
 ```typescript
 import { Client } from '@okta/okta-sdk-nodejs'
-import { LogEvent } from '@okta/okta-sdk-nodejs/src/types/models/LogEvent';
 const client = new Client({
   orgUrl:'https://dev-org.okta.com',
   token: 'apiToken',
 });
-const logEvents = client.getLogs({
-  since: '2021-03-11'
+const logEvents = await client.systemLogApi.listLogEvents({
+  since: '2021-03-11T00:00:00Z'
 });
 const actors: Set<string> = new Set();
-logEvents.each((entry: LogEvent) => {
-  actors.add(entry.actor.displayName);
+logEvents.each((entry) => {
+  if (entry.actor?.displayName) actors.add(entry.actor.displayName);
 }).then(() => {
   // res.send(JSON.stringify([...actors], null, 4));
-};)
+});
 ```
 
 Providing request body parameters:
