@@ -867,7 +867,7 @@ logEvents.each((entry: LogEvent) => {
   actors.add(entry.actor.displayName);
 }).then(() => {
   // res.send(JSON.stringify([...actors], null, 4));
-};)
+});
 ```
 
 Providing request body parameters:
@@ -954,6 +954,23 @@ const createdApplication: BookmarkApplication = await client.applicationApi.crea
 });
 
 const oidcApp: OpenIdConnectApplication = await client.applicationApi.getApplication({ appId });
+```
+
+Querying the System Log:
+
+```typescript
+import { Client, LogEvent } from '@okta/okta-sdk-nodejs';
+const client = new Client({
+  orgUrl: 'https://dev-org.okta.com',
+  token: 'apiToken',
+});
+const logEvents = await client.systemLogApi.listLogEvents({
+  since: '2021-03-11T00:00:00Z'
+});
+const actors: Set<string> = new Set();
+await logEvents.each((entry: LogEvent) => {
+  actors.add(entry.actor.displayName);
+});
 ```
 
 ## Known Issues
